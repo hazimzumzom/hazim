@@ -1,194 +1,149 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth"> <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hazim Portfolio</title>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Web Page</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Switzer font (Fontshare) -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Switzer', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Starry night: stars are tiled radial-gradients on a dark sky */
+    .starry {
+      background-color: #050816;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 120px, #dbeafe, transparent),
+        radial-gradient(2px 2px at 160px 60px, #fff, transparent),
+        radial-gradient(1px 1px at 230px 190px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 310px 100px, #bfdbfe, transparent),
+        radial-gradient(1px 1px at 60px 220px, #fff, transparent),
+        radial-gradient(2px 2px at 350px 250px, #fff, transparent);
+      background-size: 400px 300px, 250px 250px, 330px 280px, 420px 320px, 380px 260px, 300px 340px, 450px 300px;
+    }
+    .starry::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 40px 70px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 140px 160px, #fff, transparent),
+        radial-gradient(1px 1px at 270px 40px, #fff, transparent);
+      background-size: 320px 220px, 280px 300px, 360px 240px;
+      animation: twinkle 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes twinkle { from { opacity: .25 } to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .starry::before { animation: none } }
+  </style>
 </head>
 
-<body class="relative bg-gradient-to-br from-red-950 via-red-900 to-black text-white overflow-x-hidden">
+<body class="bg-black font-sans text-slate-100 antialiased">
 
-<div class="absolute inset-0 -z-10 overflow-hidden">
-    <div class="absolute top-[-150px] left-[-150px] w-[500px] h-[500px] bg-red-600 rounded-full blur-3xl opacity-30"></div>
-    <div class="absolute top-[200px] right-[-180px] w-[450px] h-[450px] bg-pink-700 rounded-full blur-3xl opacity-20"></div>
-    <div class="absolute bottom-[-200px] left-[200px] w-[600px] h-[600px] bg-red-800 rounded-full blur-3xl opacity-25"></div>
-</div>
-
-<nav class="fixed top-0 left-0 w-full bg-black/30 backdrop-blur-md border-b border-white/10 z-50">
-    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
-
-        <h1 class="font-bold text-xl tracking-wide">MNH</h1>
-
-        <div class="space-x-3 flex items-center">
-            <a href="#" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-700 transition text-sm font-medium">Profile</a>
-            
-            <a href="#projects-section" class="px-4 py-2 rounded-xl border border-red-700 text-red-300 hover:bg-red-800 hover:text-white transition text-sm font-medium">Projects</a>
-        </div>
-
+  <!-- Nav bar -->
+  <nav class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/50 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#about" class="text-lg font-semibold tracking-tight">Nuwair</a>
+      <ul class="flex gap-6 text-sm font-medium text-slate-300">
+        <li><a href="#about" class="transition hover:text-white">About</a></li>
+        <li><a href="#skills" class="transition hover:text-white">Skills &amp; Projects</a></li>
+        <li><a href="#more" class="transition hover:text-white">More about me</a></li>
+      </ul>
     </div>
-</nav>
+  </nav>
 
-<section class="min-h-screen flex items-center px-6">
+  <!-- Section 1: Starry night -->
+  <section id="about" class="starry relative flex min-h-screen items-center overflow-hidden px-6 pb-20 pt-32">
+    <div class="relative z-10 mx-auto w-full max-w-6xl">
+      <h1 class="mb-10 text-5xl font-bold tracking-tight md:text-7xl">Muhammad Nuwair Hazim</h1>
 
-    <div class="max-w-6xl w-full mx-auto bg-white/5 rounded-3xl border border-white/10 overflow-hidden">
-
-        <div class="grid lg:grid-cols-2">
-
-            <div class="p-10 md:p-14 flex flex-col justify-center space-y-6">
-
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 w-fit">
-                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                    <p class="text-xs tracking-widest text-green-300 uppercase">
-                        Available for freelance & projects
-                    </p>
-                </div>
-
-                <div>
-                    <p class="text-gray-300 text-lg">Hello, I am</p>
-
-                    <h1 class="text-5xl md:text-6xl font-extrabold">
-                        Hazim
-                    </h1>
-
-                    <p class="text-xl md:text-2xl text-red-300 font-semibold mt-2">
-                        Muhammad Nuwair Hazim
-                    </p>
-                </div>
-
-                <p class="text-gray-300 leading-relaxed max-w-md">
-                    I build <span class="text-white font-medium">web systems</span> and
-                    <span class="text-white font-medium">Android applications</span>,
-                    focusing on clean architecture and real-world solutions.
-                </p>
-
-                <div class="flex flex-wrap gap-2 text-xs">
-                    <span class="px-3 py-1 bg-red-800/40 border border-red-700 rounded-full">Web System</span>
-                    <span class="px-3 py-1 bg-red-800/40 border border-red-700 rounded-full">Android Apps</span>
-                    <span class="px-3 py-1 bg-red-800/40 border border-red-700 rounded-full">PHP</span>
-                    <span class="px-3 py-1 bg-red-800/40 border border-red-700 rounded-full">Python</span>
-                    <span class="px-3 py-1 bg-red-800/40 border border-red-700 rounded-full">MySQL</span>
-                </div>
-
-                <div class="flex gap-3 pt-2">
-                    <a href="#projects-section" class="px-5 py-2 rounded-xl bg-red-800 hover:bg-red-700 transition text-sm font-medium inline-block">
-                        View Projects
-                    </a>
-
-                    
-                </div>
-
-            </div>
-
-            <div class="relative flex justify-center items-center p-10 md:p-14 min-h-[350px] lg:min-h-full">
-
-                <div class="absolute inset-0 bg-red-600/20 blur-3xl rounded-full scale-75 pointer-events-none"></div>
-
-                <div class="relative w-100">
-
-                    <img src="assets/me.png" alt="Profile Picture" class="w-full h-full object-cover">
-
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
-
-                    <div class="absolute bottom-4 left-4 text-left z-10">
-                        <p class="text-sm text-white font-semibold tracking-wide">Hazim</p>
-                        <p class="text-xs text-gray-300">Web & Android Developer</p>
-                    </div>
-
-                </div>
-
-            </div>
-
+      <div class="grid items-center gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-white/15 bg-white/5 p-8 backdrop-blur-sm">
+          <p class="max-w-prose leading-relaxed text-slate-200">
+            I am a Software Engineering undergraduate at Universiti Kebangsaan Malaysia (UKM) with a strong interest in relational database management, SQL, and web development.<br><br>I enjoy working with databases, developing web-based systems, and exploring how technology can solve real-world problems. I have hands-on experience with PHP, MySQL, HTML, CSS, and Python through academic and personal projects.I am continuously looking to improve my technical skills, gain practical experience, and explore opportunities to contribute to software and web development projects.<br><br>I am also open to website development projects and collaborations.
+          </p>
         </div>
 
+        <div class="flex justify-center rounded-2xl border border-white/15 bg-white/5 p-8 backdrop-blur-sm">
+          <img src="img1.jpg" alt="Placeholder Image" class="h-64 w-64 rounded-xl object-cover">
+        </div>
+      </div>
     </div>
+  </section>
 
-</section>
+  <!-- Section 2: Night blue to black gradient -->
+  <section id="skills" class="min-h-screen bg-gradient-to-b from-blue-950 via-[#050b1f] to-black px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="mb-10 text-4xl font-bold tracking-tight md:text-5xl">Skills and Projects</h1>
 
-<section class="min-h-screen bg-black flex items-center justify-center px-6">
-
-    <div class="max-w-5xl w-full bg-white/10 border border-white/10 rounded-3xl p-12 backdrop-blur-md shadow-2xl text-center">
-
-        <h2 class="text-3xl font-bold mb-6 text-red-300">
-            About Me
-        </h2>
-
-        <p class="text-gray-300 leading-relaxed mb-10">
-            I am a passionate computer science student who enjoys building real-world systems, solving problems,
-            and exploring modern technologies. I focus on backend development, data processing, and web applications.
-        </p>
-
-        <h3 class="text-2xl font-semibold mb-6">Skills</h3>
-
-        <div class="flex flex-wrap justify-center gap-3">
-            <span class="px-4 py-2 bg-red-800/40 border border-red-700 rounded-xl">HTML</span>
-            <span class="px-4 py-2 bg-red-800/40 border border-red-700 rounded-xl">CSS</span>
-            <span class="px-4 py-2 bg-red-800/40 border border-red-700 rounded-xl">PHP</span>
-            <span class="px-4 py-2 bg-red-800/40 border border-red-700 rounded-xl">Python</span>
-            <span class="px-4 py-2 bg-red-800/40 border border-red-700 rounded-xl">Pandas</span>
-            <span class="px-4 py-2 bg-red-800/40 border border-red-700 rounded-xl">SQL</span>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="flex flex-col justify-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-8">
+          <button class="w-full rounded-xl bg-blue-600 px-8 py-6 text-2xl font-semibold transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">Programming : Python & Java</button>
+          <button class="w-full rounded-xl bg-blue-600 px-8 py-6 text-2xl font-semibold transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">Database : MySQL</button>
+          <button class="w-full rounded-xl bg-blue-600 px-8 py-6 text-2xl font-semibold transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">Web Development : HTML/CSS</button>
         </div>
 
+        <div class="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-8">
+          <div class="rounded-xl bg-black/30 p-5">
+            <h2 class="mb-1 text-xl font-semibold">Avicenna Smart Pill Dispenser</h2>
+            <p class="text-slate-300">Developed an IoT-based smart pill dispenser as part of the Computer Technology subject for the Malaysian Matriculation Programme.</p>
+            <p class="text-slate-300"><br>Link : <a href="https://hazimzumzom.github.io/avicenna/" class="text-blue-400 hover:text-blue-300">Project Details</a></p>
+          </div>
+          <div class="rounded-xl bg-black/30 p-5">
+            <h2 class="mb-1 text-xl font-semibold">Attendance Management System</h2>
+            <p class="text-slate-300">Developed a web-based attendance management system using PHP and MySQL to manage and track student attendance records. The system includes student attendance lookup using IC numbers, administrative record management, and class-based attendance reports with filtering capabilities.</p>
+            <p class="text-slate-300"><br>Technologies Used: PHP, MySQL, HTML, CSS.</p>
+          </div>
+
+        </div>
+      </div>
     </div>
+  </section>
 
-</section>
+  <!-- Section 3: Black gallery -->
+  <section id="more" class="bg-black px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <h1 class="mb-12 text-4xl font-bold tracking-tight md:text-5xl">More about me</h1>
 
-<section id="projects-section" class="min-h-screen flex items-center justify-center px-6 scroll-mt-24">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <figure class="flex flex-col items-center gap-6 border border-white/10 p-6 sm:flex-row">
+          <img src="img2.jpg" alt="My Image" class="h-72 w-full object-cover sm:w-1/2">
+          <figcaption class="text-sm leading-relaxed text-slate-400 sm:w-1/2">
+            Currently a First-Year Software Engineering undergraduate at Universiti Kebangsaan Malaysia (UKM).
 
-    <div class="max-w-6xl w-full text-center">
+<br><br>Apart from academic studies, I serve as the Secretary of the Protocol and Events Executive Committee (Exco Protokol dan Majlis) under PERTAMA, the Faculty of Information Science and Technology Student Association.
 
-        <h2 class="text-4xl font-bold mb-12 text-red-300">
-            Projects
-        </h2>
+<br><br>My responsibilities include administrative coordination, documentation, communication, and assisting in the planning and execution of faculty events and official ceremonies.
+          </figcaption>
+        </figure>
 
-        <div class="mb-10 bg-white/10 border border-red-700/30 rounded-3xl p-8 text-left hover:scale-[1.02] transition shadow-2xl">
+        <figure class="flex flex-col items-center gap-6 border border-white/10 p-6 sm:flex-row-reverse">
+          <img src="img3.jpg" alt="My Image" class="h-72 w-full object-cover sm:w-1/2">
+          <figcaption class="text-sm leading-relaxed text-slate-400 sm:w-1/2">
+            Completed the Malaysian Matriculation Programme with a CGPA of 4.00.
 
-            <h3 class="text-2xl font-bold text-white mb-2">
-                🚀 Avicenna Smart Pill Dispenser
-            </h3>
+<br><br>During my studies, I served as a Peer Assisted Learning (PAL) Leader for Computer Database, where I assisted and guided fellow students in understanding database concepts and coursework.
 
-            <p class="text-gray-300 mb-4 leading-relaxed">
-                An IoT-based smart medication system designed to automatically dispense pills on schedule.
-                It improves patient compliance by integrating reminders, automation, and smart control systems.
-            </p>
-
-            <div class="flex flex-wrap gap-2 text-sm">
-                <span class="px-3 py-1 rounded-full bg-red-800/40 border border-red-700">IoT</span>
-                <span class="px-3 py-1 rounded-full bg-red-800/40 border border-red-700">Arduino / ESP32</span>
-                <span class="px-3 py-1 rounded-full bg-red-800/40 border border-red-700">C++</span>
-                <span class="px-3 py-1 rounded-full bg-red-800/40 border border-red-700">Automation</span>
-                <a href="https://hazimzumzom.github.io/avicenna/index.html" target="_blank" class="pointer-events-auto px-3 py-1 bg-red-800/40 border border-red-700 rounded-full hover:bg-red-700 transition">
-                    Link
-                </a>
-            </div>
-
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-
-            <div class="bg-white/10 border border-white/10 rounded-2xl p-6 hover:scale-105 transition text-left">
-                <h3 class="text-xl font-bold mb-2">Attendance System</h3>
-                <p class="text-gray-300 text-sm">
-                    Student attendance tracking using PHP + MySQL database system.
-                </p>
-            </div>
-
-            <div class="bg-white/10 border border-white/10 rounded-2xl p-6 hover:scale-105 transition text-left">
-                <h3 class="text-xl font-bold mb-2">Data Analysis</h3>
-                <p class="text-gray-300 text-sm">
-                    Python + Pandas data processing, cleaning and visualization.
-                </p>
-            </div>
-
-        </div>
-
+<br><br>I also participated in the Young Lecturer (Pensyarah Muda) programme, gaining valuable experience in peer teaching, communication, and knowledge sharing.
+          </figcaption>
+        </figure>
+      </div>
     </div>
-
-</section>
-
-<footer class="text-center py-10 text-gray-500 border-t border-white/10">
-    Built by Hazim 
-</footer>
+  </section>
 
 </body>
 </html>
